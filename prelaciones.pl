@@ -51,7 +51,7 @@ no_miembro(X, [Y | Ys]) :-
     X \== Y, no_miembro(X, Ys).
 
 % cadena_segura(+A, ?B, ?Camino)
-% Camino es una cadena de prelaciones desde A hasta B
+% Camino es una cadena de prelaciones desde A hasta B.
 
 cadena_segura(A, B, Camino) :-
     segura_aux(A, B, Camino, [A]).
