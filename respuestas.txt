@@ -37,6 +37,11 @@ incluso sin la existencia del ciclo.
 ## Problema 2.
 
 (c)
+¿Cuántas veces responde aplazado(kyoko) si pides más respuestas con ;? ¿Por qué? ¿Es un error?
+
+Responde true dos veces. No es un error, esto ocurre porque cada vez que Prolog encuentra una nota 
+de kyoko inferior a 50 obtiene una solución, y como kyoko tiene dos materias aplazadas, entonces
+responde dos veces.
 
 (e)
 
