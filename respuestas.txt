@@ -44,6 +44,24 @@ de kyoko inferior a 50 obtiene una solución, y como kyoko tiene dos materias ap
 responde dos veces.
 
 (e)
+¿por qué companeros(madoka, homura) tiene éxito más de una vez? 
+
+Porque madoka y homura cursan o han cursado más de una materia juntas, por lo que cada vez que Prolog
+ve que se cumplen las condiciones responde true.
+
+¿Qué pasa si la condición E1 \== E2 va al principio de la regla en vez de al final? Prueba la consulta
+companeros(X, Y) con ambas versiones y explica la diferencia.
+
+Con la condición al inicio, Prolog primero verifica que E1 y E2 no sean idénticas. Como todavía son 
+variables diferentes, la condición se cumple. Sin embargo, después ambas pueden tomar el mismo valor, 
+por lo que la consulta companeros(X, Y) puede devolver resultados donde X e Y son el mismo estudiante.
+
+En cambio, al colocar la condición al final, Prolog primero busca estudiantes que hayan cursado una 
+misma materia y luego verifica que sean distintos. Así, descarta los casos donde X e Y representan al 
+mismo estudiante.
+
+Esto sucede porque \== compara los términos en el momento en que se ejecuta, pero no impide que las 
+variables tomen el mismo valor posteriormente.
 
 # Parte B.
 

@@ -86,3 +86,9 @@ puede_inscribir(Estudiante, Materia) :-
     aprobo_todas(Estudiante, Requisitos).
 
 % companeros(?E1, ?E2)
+% Verdadero si E1 y E2 cursan o cursaron una misma materia.
+
+ companeros(E1, E2) :-
+    cursa(E1, Materia),
+    cursa(E2, Materia),
+    E1 \== E2.
