@@ -24,6 +24,7 @@ prela(ci3641, ci3725).
 prela(ci2527, ci3725).
 prela(ci2613, ci3825).
 prela(ci3725, ci4721).
+prela(ci4721, ma1111).
 
 % ------------------------------------------------- tus predicados
 
@@ -43,5 +44,27 @@ cadena(A, B, [A | As]) :-
     prela(A, C), cadena(C, B, As).
 
 % no_miembro(+X, +Lista)
+% Verdadero si el átomo X no es ningún elemento de la lista de átomos L.
+
+no_miembro(_, []).
+no_miembro(X, [Y | Ys]) :-
+    X \== Y, no_miembro(X, Ys).
 
 % cadena_segura(+A, ?B, ?Camino)
+% Camino es una cadena de prelaciones desde A hasta B
+
+cadena_segura(A, B, Camino) :-
+    segura_aux(A, B, Camino, [A]).
+
+% segura_aux(+A, ?B, ?Camino, +Visitados)
+% Camino conecta A con B sin repetir materias de Visitados.
+
+segura_aux(A, B, [A, B], Visitados) :-
+    prela(A, B),
+    no_miembro(B, Visitados).
+
+segura_aux(A, B, [A | Camino], Visitados) :-
+    prela(A, C),
+    no_miembro(C, Visitados),
+    segura_aux(C, B, Camino, [C | Visitados]).
+    

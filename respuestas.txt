@@ -2,7 +2,37 @@
 
 ## Problema 1.
 
-(c)
+(c) 
+¿Qué pasa con la consulta prelacion_total(ma1111, X) si se piden todas las respuestas con ;? 
+
+Llega un punto en el que vuelve a la materia inicial (ma1111) y se repiten las respuestas, lo 
+que ocurre infinitamente y hace que las respuestas no terminen conforme se sigan solicitando
+con ';'. Esto es una consecuencia directa de tener un ciclo, ya que cuando se completa el 
+ciclo, la recursion puede volver a recorrerlo, lo que hace que el arbol de búsqueda pueda tener 
+ramas infinitas aun cuando la cantidad de materias es finita.
+
+¿Y con prelacion_total(ci3661, ma1111)?
+
+En este caso, la respuesta es false, esto sucede debido a que ci3661 no prela ninguna materia,
+por lo que al intentar prela(ci3661, ma1111) falla, y luego al intentar prela(ci3661, C) también
+falla, por lo que, aunque esta vez el arbol de búsqueda es finito, al no encontrar ninguna 
+solucion que cumpla con el predicado devuelve false.
+
+¿Cambia algo si inviertes el orden de las dos cláusulas de tu prelacion_total? 
+
+Sí, ahora al intentar prelacion_total(ma1111, X) se queda pegado, es decir, entra en bucle infinito.
+Esto se debe a que entra directamente en la recursión y nunca pasa por el caso base, por lo que no
+logra salir del bucle. Pero al intentar prelacion_total(ci3661, ma1111) sigue devolviendo false
+porque ci3661 no prela ninguna materia así que no cumple con el predicado y no entra en recursion.
+
+¿Y si inviertes el orden de los objetivos en la cláusula recursiva? Pruébalo y explícalo.
+
+En este caso, al intentar prelacion_total(ma1111, X) sigue dando el ciclo de respuestas
+infinitamente, mientras que al intentar prelacion_total(ci3661, ma1111) entra en bucle infinito 
+gracias a que se crea una recursión por la izquierda y Prolog busca soluciones sin restringir C, 
+por lo que realiza llamadas recursivas sin restringir la búsqueda. Este problema puede ocurrir 
+incluso sin la existencia del ciclo.
+
 
 ## Problema 2.
 
