@@ -35,6 +35,12 @@ prelacion_total(A, B) :-
     prela(A, C), prelacion_total(C, B).
 
 % cadena(?A, ?B, ?Camino)
+% Camino es una lista de materias que comienza en A,
+% termina en B y contiene prelaciones directas consecutivas.
+
+cadena(A, B, [A, B]) :- prela(A, B).
+cadena(A, B, [A | As]) :-
+    prela(A, C), cadena(C, B, As).
 
 % no_miembro(+X, +Lista)
 
