@@ -28,3 +28,22 @@ verif_cantidad(X, [Y | Ys], Ac, Ac, [Y | Ys]) :-
     X \== Y.
 
 % expandir(+Comprimida, ?Lista)
+% Verdadero si Lista contiene los elementos de Comprimida
+% repetidos según las cantidades indicadas.
+
+expandir([], []).
+expandir([X-N | Xs], Lista) :-
+    N > 0,
+    repetir(X, N, Repetidos),
+    expandir(Xs, Resto),
+    append(Repetidos, Resto, Lista).
+
+
+% repetir(+Elemento, +Cantidad, ?Lista)
+% Verdadero si Lista contiene Cantidad repeticiones de Elemento.
+
+repetir(_, 0, []).
+repetir(X, N, [X | Xs]) :-
+    N > 0,
+    N1 is N - 1,
+    repetir(X, N1, Xs).

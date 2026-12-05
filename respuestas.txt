@@ -1,3 +1,8 @@
+Declaración de uso de herramientas de IA:
+Se ha utilizado chatGPT de forma exclusiva para dudas acerca del lenguaje
+Prolog, sintaxis, funcionamiento de funciones, aclaraciones. 
+No se ha utilizado para generacion de codigo.
+
 # Parte A.
 
 ## Problema 1.
@@ -68,3 +73,118 @@ variables tomen el mismo valor posteriormente.
 ## Problema 3.
 
 (c)
+
+Carnet = [1,9,1,0,5,4,3]
+
+Su compresión es:
+
+C = [1-1,9-1,1-1,0-1,5-1,4-1,3-1]
+
+Predicado comprimir/2
+
+Modo (+,+)
+
+Consulta:
+?- comprimir([1,9,1,0,5,4,3], [1-1,9-1,1-1,0-1,5-1,4-1,3-1]).
+
+Resultado:
+true.
+
+Devuelve true porque ambas listas están instanciadas y la segunda coincide con la compresión de la primera.
+
+Modo (+,-)
+
+Consulta:
+?- comprimir([1,9,1,0,5,4,3], C).
+
+Resultado:
+C = [1-1,9-1,1-1,0-1,5-1,4-1,3-1].
+
+Funciona correctamente porque conoce la lista original y puede recorrerla, contar las apariciones 
+consecutivas y construir la lista comprimida.
+
+Modo (-,+)
+
+Consulta:
+?- comprimir(L, [1-1,9-1,1-1,0-1,5-1,4-1,3-1]).
+
+Resultado:
+L = [1,9,1,0,5,4,3].
+
+Para mi carnet funciona porque todas las cantidades son 1. Sin embargo, no funciona correctamente
+en todos los casos, ya que el operador == compara los términos sin asignar valores a las variables libres.
+
+Modo (-,-)
+
+Consulta:
+?- comprimir(L, C).
+
+Primeras respuestas:
+L = C, C = [] ;
+L = [_A],
+C = [_A-1] ;
+L = [_A, _B],
+C = [_A-1, _B-1]
+...
+
+Resultado: no termina si se siguen solicitando respuestas.
+
+Esto sucede porque Prolog genera listas de longitud creciente porque ninguno de los argumentos 
+está instanciado. Como no existe una lista conocida que limite la recursión, puede seguir 
+generando soluciones indefinidamente.
+
+Predicado expandir/2
+
+Modo (+,+)
+
+Consulta:
+?- expandir([1-1,9-1,1-1,0-1,5-1,4-1,3-1], [1,9,1,0,5,4,3]).
+
+Resultado:
+true.
+
+Devuelve true porque al expandir cada par elemento-cantidad se obtiene exactamente la lista indicada.
+
+Modo (+,-)
+
+Consulta:
+?- expandir([1-1,9-1,1-1,0-1,5-1,4-1,3-1], L).
+
+Resultado:
+L = [1,9,1,0,5,4,3].
+
+Funciona correctamente porque conoce las cantidades de cada elemento y puede repetirlos para construir 
+la lista original.
+
+Modo (-,+)
+
+Consulta:
+?- expandir(C, [1,9,1,0,5,4,3]).
+
+Resultado:
+ERROR: Arguments are not sufficiently instantiated.
+
+Ocurre un error de instanciación porque el predicado intenta evaluar N > 0 cuando la cantidad N todavía 
+no tiene un valor determinado.
+
+Modo (-,-)
+
+Consulta:
+?- expandir(C, L).
+
+Respuesta:
+C = L, L = [] ;
+ERROR: Arguments are not sufficiently instantiated
+
+Primero devuelve las listas vacías porque se cumple el caso base. Sin embargo, al solicitar otra respuesta 
+intenta evaluar N > 0 con una variable libre, lo que produce un error de instanciación.
+
+¿Se puede escribir un solo predicado que funcione bien en los modos (+,-) y (-,+)? ¿Qué habría que 
+cambiar en el tuyo?
+
+Sí, es posible escribir un predicado que funcione en ambos modos, pero habría que modificar la manera en 
+que se cuentan y generan las repeticiones. En cuanto a mi implementación, operadores como is, == y == 
+dependen de que ciertos valores ya estén determinados, por lo que dificultan utilizar el predicado en ambas 
+direcciones. Una alternativa sería utilizar predicados como length/2 y append/3 para construir o separar las 
+secuencias y determinar sus cantidades, asegurándose también de que cada corrida contenga todos los elementos 
+iguales consecutivos.
