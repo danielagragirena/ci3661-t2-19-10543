@@ -7,5 +7,24 @@
 :- encoding(utf8).
 
 % comprimir(+Lista, ?Comprimida)
+% Comprimida representa las secuencias de elementos iguales
+% consecutivos de Lista mediante pares Elemento-Cantidad.
+
+comprimir([], []).
+comprimir([X | Xs], [X-N | Comprimida]) :-
+    verif_cantidad(X, Xs, 1, N, Resto),
+    comprimir(Resto, Comprimida).
+
+% verif_cantidad(+Elemento, +Lista, +Ac, -N, -Resto)
+% N es la cantidad acumulada de apariciones consecutivas de
+% Elemento y Resto es la lista que queda después de contarlas.
+
+verif_cantidad(_, [], N, N, []).
+verif_cantidad(X, [Y | Ys], Ac, N, Resto) :-
+    X == Y,
+    Ac1 is Ac + 1,
+    verif_cantidad(X, Ys, Ac1, N, Resto).
+verif_cantidad(X, [Y | Ys], Ac, Ac, [Y | Ys]) :-
+    X \== Y.
 
 % expandir(+Comprimida, ?Lista)
